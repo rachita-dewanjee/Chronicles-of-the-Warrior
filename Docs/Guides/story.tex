@@ -1,0 +1,207 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage[margin=1in,headheight=14pt]{geometry}
+\usepackage{graphicx}
+\usepackage[table]{xcolor}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage{titlesec}
+\usepackage{fancyhdr}
+\usepackage{caption}
+\usepackage{subcaption}
+\usepackage{float}
+\usepackage{tikz}
+\usetikzlibrary{positioning,arrows.meta,shapes.geometric}
+\usepackage[hidelinks]{hyperref}
+
+\definecolor{navy}{HTML}{2E4372}
+\definecolor{rowgray}{HTML}{F2F4F8}
+\definecolor{tipbg}{HTML}{EAF1FB}
+
+\titleformat{\section}{\Large\bfseries\color{navy}}{\thesection}{1em}{}
+\titleformat{\subsection}{\large\bfseries\color{navy}}{\thesubsection}{1em}{}
+\captionsetup{font=small,labelfont={bf,color=navy},labelsep=colon}
+\captionsetup[table]{position=top,skip=6pt}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\itshape Chronicles of the Warrior}
+\fancyhead[R]{\small Story and How to Play}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+
+\setlist[itemize]{itemsep=2pt,topsep=4pt}
+\setlist[enumerate]{itemsep=2pt,topsep=4pt}
+\setlength{\parskip}{5pt}
+\setlength{\parindent}{0pt}
+\newcommand{\stripes}{\rowcolors{1}{rowgray}{white}\renewcommand{\arraystretch}{1.3}}
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+
+% Simple "In one sentence" box
+\newcommand{\simple}[1]{\par\noindent\colorbox{tipbg}{\parbox{\dimexpr\textwidth-2\fboxsep}{\small\textbf{\color{navy}In simple words:} #1}}\par}
+
+\newcommand{\howends}[1]{\par\noindent\colorbox{tipbg}{\parbox{\dimexpr\textwidth-2\fboxsep}{\small\textbf{\color{navy}How it ends:} #1}}\par}
+\newcommand{\shot}[4]{\begin{figure}[H]\centering
+\begin{subfigure}{0.49\textwidth}\includegraphics[width=\linewidth]{figures/#1}\caption{#2}\end{subfigure}\hfill
+\begin{subfigure}{0.49\textwidth}\includegraphics[width=\linewidth]{figures/#3}\caption{#4}\end{subfigure}\end{figure}}
+
+\begin{document}
+
+\begin{center}
+{\large\scshape University of Alberta\par}
+\vspace{0.2cm}
+{\small Virtual and Augmented Reality --- Course Project\par}
+\vspace{0.4cm}
+{\color{navy}\rule{\textwidth}{0.8pt}\par}
+\vspace{0.3cm}
+{\LARGE\bfseries\color{navy} Chronicles of the Warrior\par}
+\vspace{0.2cm}
+{\large The Story, the Four Scenes and How to Win\par}
+\vspace{0.3cm}
+{\color{navy}\rule{\textwidth}{0.8pt}\par}
+\end{center}
+
+This guide describes what happens in each of the four scenes, how to play them and how to win. All numbers were taken from the code that runs in the game, not from comments in the scripts. The times (about 9, 20, 15, 45 and 27 seconds) are the values set in the code; how long each fight takes in practice depends on how quickly you damage the boss.
+
+\section{The Story in Short}
+\simple{You are \textbf{the Holy Knight}. Your enemy, \textbf{the Dread Knight}, is so powerful that he tears through time, and the fight follows him across four places. On the way the knight becomes a \textbf{samurai}, and in the cathedral he becomes the knight again: they are the same warrior in two different times.}
+
+\begin{itemize}
+\item \textbf{The hero (you):} the Holy Knight, ``Sworn Blade of the Sanctum of Light''. He becomes the samurai on the Sunset Shore and turns back into the knight in the cathedral.
+\item \textbf{The boss:} the Dread Knight, ``Sworn Blade of the Hollow Crown'' on his health bar and ``Warden of the Weeping Glade'' on his title card. He stays the same in all four worlds. In the code his script is called \texttt{DarkKnightAI}.
+\item \textbf{No loading screens:} each world ends with a story event (a portal, a time tear or a time fracture), so the whole game is one continuous fight.
+\item \textbf{The ending explains it:} \emph{``Across shattered time, knight and samurai fought as one --- two faces of a single, unbroken warrior.''}
+\end{itemize}
+
+\section{Scene 1: Pond Glade}
+\textit{A forest pond. The beginning.}
+
+\textbf{What happens}
+\begin{enumerate}
+\item The game opens with a title card for the hero (``THE HOLY KNIGHT'') and then one for the boss (``THE DREAD KNIGHT'').
+\item The knight fights the Dread Knight beside the pond.
+\item At \textbf{50\%} boss health the card \textbf{Phase II} --- ``The Dread Knight calls down the storm'' appears, and rain, thunder and lightning begin.
+\item Below \textbf{40\%} the boss \textbf{enrages}: he becomes faster and his attacks glow.
+\item At \textbf{10\%} he tears open a glowing \textbf{weeping portal} and escapes through it. The screen says ``Follow him through the rip''.
+\end{enumerate}
+\textbf{How to play:} attack, block or parry his combos, dodge his heavy attacks, and use lock-on so the camera stays on him.
+\howends{you cannot kill him here. Bring him down to 10\%, then walk into the portal.}
+\shot{fig01.jpg}{The Holy Knight's title card.}{fig04.jpg}{The weeping portal at 10\% boss health.}
+
+\section{Scene 2: Sunset Shore}
+\textit{A beach at sunset. The transformation.}
+
+\textbf{What happens}
+\begin{enumerate}
+\item Walking through the portal starts a cinematic of about \textbf{9 seconds}: slow motion, sparks and golden arcs turn the knight into the \textbf{samurai}.
+\item The samurai speaks in Japanese, with English subtitles: \emph{``Kept you waiting! I have returned! I'll send every one of you\ldots\ to HELL!''}
+\item He fights alone for about \textbf{20 seconds}. Then his \textbf{horse} and an AI \textbf{wolf} gallop up the beach, and he swings into the saddle automatically.
+\item From the saddle he fights with a \textbf{naginata} (a long, curved spear-blade). The horse circles the boss and charges in once per lap.
+\item He is knocked off the horse after he lands \textbf{three hits} or has ridden for \textbf{30 seconds}. He continues on foot, and the wolf keeps attacking the boss.
+\end{enumerate}
+\textbf{How to play:} keep fighting; the wolf helps you. On this shore the boss's health cannot fall below \textbf{45\%}.
+\howends{\textbf{15 seconds} after you are knocked off the horse (or sooner, if you bring the boss down to 45\%), the card ``THE DREAD KNIGHT TEARS THROUGH TIME'' appears. The screen shakes, there is glare and colour distortion, and the world changes.}
+\shot{fig05.jpg}{The transformation into the samurai.}{fig09.jpg}{Mounted combat from the saddle.}
+
+\section{Scene 3: Ruined Temple}
+\textit{Ancient ruins. Night turns to dawn.}
+
+\textbf{What happens}
+\begin{enumerate}
+\item You land in a ruined temple at \textbf{night}. The boss keeps the health he had on the shore, so it is the same fight continuing.
+\item Taiko war drums play during the battle.
+\item After \textbf{15 seconds} the sky changes from night to \textbf{dawn}, with warm sunrise light (ray-traced global illumination).
+\end{enumerate}
+\textbf{How to play:} keep fighting. Before dawn, his health cannot fall below \textbf{20\%}.
+\howends{after about \textbf{45 seconds} (or sooner, if you bring the boss down to 20\% before dawn), the card ``TIME FRACTURES ONCE MORE'' --- ``The world ripples\ldots\ and dissolves like a dream'' appears, and you are taken to the cathedral.}
+\shot{fig11.jpg}{The Ruined Temple at night.}{fig12.jpg}{The same fight after dawn.}
+
+\section{Scene 4: Sanctum of Light}
+\textit{A cathedral. The finale.}
+
+\textbf{What happens}
+\begin{enumerate}
+\item About \textbf{6 seconds} after you arrive, a cutscene of about \textbf{27 seconds} plays. In it the samurai turns back into \textbf{the Holy Knight}, and the card ``THE HOLY KNIGHT RETURNS'' --- ``His final vengeance begins in the Sanctum of Light'' appears.
+\item The Dread Knight answers with a war cry, and the card \textbf{``Final Showdown''} --- ``The Sanctum of Light'' appears.
+\item At the end of the cutscene the boss returns to \textbf{full health}. From now on he \textbf{can} be killed.
+\item The church chant plays during the final duel.
+\item When his health reaches zero, the screen shows ``The Dread Knight has fallen.'' and the altar is lit.
+\item The prompt ``Ascend the altar steps $\cdot$ SHARE / Q Pray'' appears. Walk up to the altar and press \textbf{Q} (keyboard) or \textbf{Create/Share} (controller).
+\item The epilogue cards follow: \emph{``Before the altar, the warrior laid down his blade\ldots\ In the Sanctum of Light, his long war finds its rest.''} Then \textbf{``The End''}.
+\end{enumerate}
+\howends{defeat the Dread Knight from full health, then pray at the altar.}
+\shot{fig13.jpg}{The ``Final Showdown'' card.}{fig14.jpg}{The final duel in the cathedral.}
+
+\section{How to Win}
+The table at the end of this section lists what you must do in each scene.
+
+\subsection{Does my attack lower the boss's health?}
+Yes, every hit lowers his health, except in three cases:
+\begin{itemize}
+\item \textbf{He blocks with his shield.} He can only block hits from the front, and not while he is swinging or reeling. He blocks about 35\% of them against the knight and about half as often against the samurai. After a block he cannot block again for 1.4 seconds, so a quick follow-up attack works well.
+\item \textbf{A cutscene is playing}, for example the portal scene.
+\item \textbf{He is at the health floor of that world:} 45\% on the shore, 20\% in the temple before dawn, and 10\% in the cathedral until the Final Showdown.
+\end{itemize}
+\textbf{The hero cannot die:} his health never falls below 10\%. The samurai also takes less damage than the knight.
+
+\subsection{Combat tips}
+\begin{itemize}
+\item Block or parry his combos (F / L1), and dodge his heavy attacks (Shift / R1).
+\item Attack right after he blocks, while his guard is down.
+\item Heavy attacks hit harder but are slower. Use lock-on (Tab / L1 + R1).
+\item Be extra careful below 40\%, when he is enraged.
+\end{itemize}
+
+
+\begin{table}[H]\centering\caption{What you must do in each scene.}
+\stripes
+\begin{tabular}{L{3.2cm}L{6.2cm}L{4.6cm}}
+\toprule
+\rowcolor{white}\textbf{Scene} & \textbf{Your goal} & \textbf{What moves the story on} \\
+\midrule
+Pond Glade & Bring the boss down to 10\%, then follow him & The weeping portal \\
+Sunset Shore & Fight on the horse and then on foot with the wolf & Time tears 15 s after you are unhorsed \\
+Ruined Temple & Keep fighting through night and dawn & Time fractures after about 45 s \\
+Sanctum of Light & Bring the boss from full health to zero & ``The Dread Knight has fallen.'' \\
+The altar & Walk up the steps and press Q to pray & The epilogue and ``The End'' \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+
+\section{Controls}
+\begin{table}[H]\centering\caption{The most important controls.}
+\stripes
+\begin{tabular}{L{4.2cm}L{4.6cm}L{4.6cm}}
+\toprule
+\rowcolor{white}\textbf{Action} & \textbf{Keyboard \& mouse} & \textbf{Controller (DualSense)} \\
+\midrule
+Move & W A S D & Left stick \\
+Light / heavy attack & Left / right mouse button & Square / Circle \\
+Block / parry & F & L1 \\
+Dodge / sprint & Shift & R1 \\
+Lock-on & Tab & L1 + R1 \\
+Mount horse & H & D-pad up \\
+Pray (ending) & Q & Create \\
+Pause & Esc & Options \\
+Ray tracing on/off & F1 & Hold Options \\
+\bottomrule
+\end{tabular}
+\end{table}
+On the Sunset Shore the samurai mounts the horse automatically in a short scene; the mount key is not needed there.
+
+\section{Questions You May Be Asked}
+\begin{description}[style=nextline,leftmargin=1.2em,itemsep=4pt]
+\item[Who is the boss?] The Dread Knight. He is the same enemy in all four worlds.
+\item[Why does the hero change into a samurai?] It shows the same warrior in different times. The epilogue calls them ``two faces of a single, unbroken warrior''.
+\item[What makes the worlds change?] Story events, not loading screens: the portal at 10\% boss health, the time tear on the shore, and the time fracture in the temple.
+\item[How does the boss get harder?] A storm and Phase II at 50\%, and he enrages below 40\%. In the cathedral he comes back at full health for the Final Showdown.
+\item[When is the samurai knocked off the horse?] After three hits from the saddle or 30 seconds of riding. It does not depend on the boss's health.
+\item[Can you lose?] No. The hero's health never falls below 10\%, so the game is about the story and the fight, not about failing.
+\item[What is the goal?] Defeat the Dread Knight across time, then lay down your sword and pray at the altar.
+\end{description}
+
+\end{document}

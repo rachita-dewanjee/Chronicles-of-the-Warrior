@@ -1,0 +1,17 @@
+# Unity generated (both projects)
+**/[Ll]ibrary/
+**/[Tt]emp/
+**/[Oo]bj/
+**/[Bb]uild/
+**/[Bb]uilds/
+**/[Ll]ogs/
+**/[Uu]ser[Ss]ettings/
+**/[Mm]emoryCaptures/
+*.apk
+*.aab
+*.csproj
+*.sln
+*.slnx
+.vsconfig
+.vs/
+.vscode/

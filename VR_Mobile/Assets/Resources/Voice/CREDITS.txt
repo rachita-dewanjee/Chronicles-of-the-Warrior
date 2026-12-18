@@ -1,0 +1,2 @@
+﻿Samurai voice lines generated with Microsoft Edge neural TTS (ja-JP-KeitaNeural) via edge-tts.
+Knight voice lines: Microsoft Edge neural TTS (en-GB-RyanNeural) via edge-tts.

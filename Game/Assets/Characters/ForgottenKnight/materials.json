@@ -1,0 +1,51 @@
+{
+ "bottom_armor_mat": {
+  "base": "bottom_armor_mat_BaseColor.png",
+  "normal": "bottom_armor_mat_Normal.png",
+  "metallic": "bottom_armor_mat_MetallicSmoothness.png",
+  "alpha": true
+ },
+ "center_armor_mat": {
+  "base": "center_armor_mat_BaseColor.png",
+  "normal": "center_armor_mat_Normal.png",
+  "metallic": "center_armor_mat_MetallicSmoothness.png",
+  "alpha": true
+ },
+ "cloak_mat": {
+  "base": "cloak_mat_BaseColor.png",
+  "normal": "cloak_mat_Normal.png",
+  "metallic": "cloak_mat_MetallicSmoothness.png",
+  "alpha": true
+ },
+ "details_mat": {
+  "base": "details_mat_BaseColor.png",
+  "normal": "details_mat_Normal.png",
+  "metallic": "details_mat_MetallicSmoothness.png",
+  "alpha": true
+ },
+ "Dots Stroke": {
+  "alpha": true
+ },
+ "eye_plug_mat": {
+  "alpha": true
+ },
+ "roses_mat": {
+  "base": "roses_mat_BaseColor.png",
+  "normal": "roses_mat_Normal.png",
+  "metallic": "roses_mat_MetallicSmoothness.png",
+  "alpha": true
+ },
+ "sword_mat": {
+  "base": "sword_mat_BaseColor.png",
+  "normal": "sword_mat_Normal.png",
+  "metallic": "sword_mat_MetallicSmoothness.png",
+  "alpha": true
+ },
+ "top_armor_mat": {
+  "base": "top_armor_mat_BaseColor.png",
+  "normal": "top_armor_mat_Normal.png",
+  "metallic": "top_armor_mat_MetallicSmoothness.png",
+  "emission": "top_armor_mat_Emission.png",
+  "alpha": true
+ }
+}

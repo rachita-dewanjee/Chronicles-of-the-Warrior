@@ -1,0 +1,16 @@
+fileFormatVersion: 2
+guid: 1308f6b2c8984bf42a1a541f8a744420
+ShaderImporter:
+  externalObjects: {}
+  defaultTextures: []
+  nonModifiableTextures: []
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 355836
+  packageName: Stylized Fire - HDRP
+  packageVersion: 1.0.0
+  assetPath: Assets/Vefects/Stylized Fire VFX HDRP/_ Extra/Shaders/SH_Vefects_Extra_Billboard_01_Unlit_HDRP.shader
+  uploadId: 851816

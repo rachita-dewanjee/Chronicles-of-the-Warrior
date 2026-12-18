@@ -1,0 +1,284 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage[margin=1in,headheight=14pt]{geometry}
+\usepackage{graphicx}
+\usepackage[table]{xcolor}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage{titlesec}
+\usepackage{fancyhdr}
+\usepackage{caption}
+\usepackage{subcaption}
+\usepackage{float}
+\usepackage{tikz}
+\usetikzlibrary{positioning,arrows.meta,shapes.geometric}
+\usepackage[hidelinks]{hyperref}
+
+\definecolor{navy}{HTML}{2E4372}
+\definecolor{rowgray}{HTML}{F2F4F8}
+\definecolor{tipbg}{HTML}{EAF1FB}
+
+\titleformat{\section}{\Large\bfseries\color{navy}}{\thesection}{1em}{}
+\titleformat{\subsection}{\large\bfseries\color{navy}}{\thesubsection}{1em}{}
+\captionsetup{font=small,labelfont={bf,color=navy},labelsep=colon}
+\captionsetup[table]{position=top,skip=6pt}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\itshape Chronicles of the Warrior}
+\fancyhead[R]{\small How the Game Works}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+
+\setlist[itemize]{itemsep=2pt,topsep=4pt}
+\setlist[enumerate]{itemsep=2pt,topsep=4pt}
+\setlength{\parskip}{5pt}
+\setlength{\parindent}{0pt}
+\newcommand{\stripes}{\rowcolors{1}{rowgray}{white}\renewcommand{\arraystretch}{1.3}}
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+
+% Simple "In one sentence" box
+\newcommand{\simple}[1]{\par\noindent\colorbox{tipbg}{\parbox{\dimexpr\textwidth-2\fboxsep}{\small\textbf{\color{navy}In simple words:} #1}}\par}
+
+\begin{document}
+
+\begin{center}
+{\large\scshape University of Alberta\par}
+\vspace{0.2cm}
+{\small Virtual and Augmented Reality --- Course Project\par}
+\vspace{0.4cm}
+{\color{navy}\rule{\textwidth}{0.8pt}\par}
+\vspace{0.3cm}
+{\LARGE\bfseries\color{navy} Chronicles of the Warrior\par}
+\vspace{0.2cm}
+{\large How the Game Works --- A Simple Guide\par}
+\vspace{0.3cm}
+{\color{navy}\rule{\textwidth}{0.8pt}\par}
+\end{center}
+
+This guide explains the whole project in plain language: what the game is, how a playthrough flows, what each feature does, which part of the project makes it happen, and what each tool was used for. It is meant as a quick reference before the demo day.
+
+\section{The Game in One Minute}
+\simple{You play a knight who fights one big enemy, \emph{The Dread Knight}, across four worlds. Halfway through, the knight turns into a samurai. At the end you learn they were the same warrior all along.}
+
+\begin{itemize}
+\item \textbf{Type of game:} third-person action (the camera is behind the hero).
+\item \textbf{Engine:} Unity 6, using \textbf{HDRP} (High Definition Render Pipeline) for film-like graphics.
+\item \textbf{Enemy:} one boss, The Dread Knight, who gets stronger as his health drops.
+\item \textbf{Helpers:} a \textbf{horse} you can ride and an AI \textbf{wolf} that attacks the boss.
+\item \textbf{Special idea:} there are \textbf{no loading screens}. You move to the next world through a scene in the game itself (a portal, a transformation, a tear in time).
+\end{itemize}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.62\textwidth]{figures/fig01.jpg}
+\caption{The game starts in the Pond Glade with the knight's title card.}
+\end{figure}
+
+\section{How a Playthrough Flows}
+\simple{The story is one long fight. Each world ends when something happens to the boss (his health drops) or after some time passes.}
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[
+  box/.style={draw=navy, fill=rowgray, rounded corners, align=center, minimum width=3.1cm, minimum height=1.3cm, font=\small},
+  arr/.style={-{Stealth[length=3mm]}, thick, navy},
+  lab/.style={font=\scriptsize\itshape, align=center, fill=white, inner sep=1pt}]
+\node[box] (a) {\textbf{1. Pond Glade}\\ knight};
+\node[box, right=1.9cm of a] (b) {\textbf{2. Sunset Shore}\\ samurai};
+\node[box, right=1.9cm of b] (c) {\textbf{3. Ruined Temple}\\ samurai};
+\node[box, below=1.6cm of c] (d) {\textbf{4. Sanctum of Light}\\ knight again};
+\node[box, left=1.9cm of d] (e) {\textbf{The End}\\ pray at the altar};
+\draw[arr] (a) -- node[lab, above=2pt] {boss at 10\%\\ weeping portal} (b);
+\draw[arr] (b) -- node[lab, above=2pt] {after $\sim$2.5 min\\ time fracture} (c);
+\draw[arr] (c) -- node[lab, right=2pt] {time fractures\\ again} (d);
+\draw[arr] (d) -- node[lab, above=2pt] {boss defeated} (e);
+\end{tikzpicture}
+\caption{The order of the four worlds and what moves you to the next one.}
+\end{figure}
+
+\begin{table}[H]
+\centering
+\caption{What happens in each world.}
+\small\stripes
+\begin{tabular}{@{}L{2.6cm}L{12.0cm}@{}}
+\toprule
+\textbf{World} & \textbf{What happens}\\
+\midrule
+Pond Glade & The knight fights the boss in a forest pond. At \textbf{50\%} boss health the \textbf{Phase II} card appears and a thunderstorm starts. At \textbf{10\%} a glowing tear opens (the \textbf{weeping portal}) and the knight runs through it.\\
+Transformation & A cinematic of about \textbf{9 seconds}: slow motion, sparks and golden arcs turn the knight into a golden \textbf{samurai}.\\
+Sunset Shore & The samurai speaks in Japanese with English subtitles. His \textbf{horse} and \textbf{wolf} arrive; he fights from the saddle until he lands \textbf{three hits} or has ridden for \textbf{30 seconds}, then he is knocked off and fights on foot while the wolf keeps attacking.\\
+Ruined Temple & After about \textbf{2.5 minutes} the boss tears time open and both fighters land in a ruined temple. The boss keeps his health. The temple changes from \textbf{night to dawn}.\\
+Sanctum of Light & In a cathedral the samurai becomes the knight again (cutscene of about \textbf{14 seconds}), the ``Final Showdown'' card appears, and the final duel begins. After winning, the knight climbs to the altar and \textbf{prays (Q)}; the epilogue and ``The End'' follow.\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[H]
+\centering
+\begin{subfigure}{0.49\textwidth}\includegraphics[width=\linewidth]{figures/fig04.jpg}\caption{Weeping portal (Pond Glade).}\end{subfigure}\hfill
+\begin{subfigure}{0.49\textwidth}\includegraphics[width=\linewidth]{figures/fig05.jpg}\caption{Transformation into the samurai.}\end{subfigure}\\[4pt]
+\begin{subfigure}{0.49\textwidth}\includegraphics[width=\linewidth]{figures/fig11.jpg}\caption{Ruined Temple at night.}\end{subfigure}\hfill
+\begin{subfigure}{0.49\textwidth}\includegraphics[width=\linewidth]{figures/fig14.jpg}\caption{Final fight in the Sanctum of Light.}\end{subfigure}
+\caption{Key moments of the story.}
+\end{figure}
+
+\section{Features and the Scripts Behind Them}
+\simple{Every feature is made by a C\# script (a small program) attached to the game. The table tells you which script does what, so you can answer ``how does this work?'' questions.}
+
+\subsection{Fighting}
+\begin{table}[H]
+\centering
+\caption{Combat features.}
+\small\stripes
+\begin{tabular}{@{}L{3.4cm}L{3.3cm}L{7.9cm}@{}}
+\toprule
+\textbf{Feature} & \textbf{Script} & \textbf{How it works (simple)}\\
+\midrule
+Hero movement and attacks & \texttt{KnightController} & Walks, runs, locks on to the boss, light combos, heavy and sprint attacks, blocking and dodging. Big hits briefly freeze the game (hit-stop) and shake the camera so they feel powerful.\\
+Reading the buttons & \texttt{KnightInput} & Reads keyboard, mouse and gamepad through Unity's Input System and passes them to the hero.\\
+The boss & \texttt{DarkKnightAI} & Decides what the boss does: attacks in combos, blocks with his shield, and only flinches every few hits. Phase two starts at \textbf{50\%} health; below \textbf{40\%} he \textbf{enrages} (faster, glowing cracks).\\
+Fire sword & \texttt{FireSword} & The heavy attack sets the blade on fire and leaves a burning trail on water or ground.\\
+Health bars & \texttt{PlayerHud}, \texttt{BossHud} & Player bar top-left, boss bar top-right. The boss bar shows a name card first and pulses red when he is enraged.\\
+Controller rumble & \texttt{Haptics} & On a PlayStation DualSense: rumble, trigger resistance and lightbar colour react to the fight.\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Story and World Changes}
+\begin{table}[H]
+\centering
+\caption{Story features.}
+\small\stripes
+\begin{tabular}{@{}L{3.4cm}L{3.6cm}L{7.6cm}@{}}
+\toprule
+\textbf{Feature} & \textbf{Script} & \textbf{How it works (simple)}\\
+\midrule
+Portal & \texttt{WeepingPortal} & Watches the boss's health. At 10\% it opens the tear, plays a short camera scene and sends you to the Sunset Shore when you walk in.\\
+Transformation & \texttt{\footnotesize TransformationArrival} & Plays the 9-second knight-to-samurai cinematic with timed effects.\\
+Knight $\leftrightarrow$ samurai & \texttt{CharacterForm} & Swaps which model you see. The samurai copies the knight's pose every frame, so one set of animations drives both.\\
+Time fracture & \texttt{TimeSkip} & After about 2.5 minutes on the shore: shake, glare and colour distortion, then the temple loads with the boss's health kept.\\
+Night to dawn & \texttt{DayNightToggle} & Moves the sun and changes the sky and light so the temple turns from night to morning.\\
+Cinematic look & \texttt{CineFx} & Letterbox bars, slow motion, title cards, and the storm at Phase II.\\
+Ending & \texttt{ChurchEnding} & When the boss falls: music swells, holy light marks the altar, you pray, and the epilogue plays.\\
+Menus & \texttt{GameMenu} & Title screen and pause menu (Esc), including the Controls list.\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Companions}
+\begin{table}[H]
+\centering
+\caption{Companion features.}
+\small\stripes
+\begin{tabular}{@{}L{3.4cm}L{3.6cm}L{7.6cm}@{}}
+\toprule
+\textbf{Feature} & \textbf{Script} & \textbf{How it works (simple)}\\
+\midrule
+Horse arrival and riding & \texttt{MountedCombat} & Plays the scene where the horse and wolf gallop up the beach. While riding, the samurai swings his naginata and the horse circles the boss, charging in once per lap. After three hits or 30 seconds of riding you are knocked off.\\
+Horse following & \texttt{HorseFollow} & The horse walks, trots or gallops after you depending on distance.\\
+Wolf & \texttt{WolfFollow} & The wolf sits, runs or attacks; in the fight it circles, flanks and bites the boss.\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[H]
+\centering
+\begin{subfigure}{0.49\textwidth}\includegraphics[width=\linewidth]{figures/fig09.jpg}\caption{Mounted combat from the saddle.}\end{subfigure}\hfill
+\begin{subfigure}{0.49\textwidth}\includegraphics[width=\linewidth]{figures/fig10.jpg}\caption{The AI wolf attacks the boss.}\end{subfigure}
+\caption{The two companions on the Sunset Shore.}
+\end{figure}
+
+\subsection{Graphics, Weather and Sound}
+\begin{table}[H]
+\centering
+\caption{Look and sound features.}
+\small\stripes
+\begin{tabular}{@{}L{3.4cm}L{3.6cm}L{7.6cm}@{}}
+\toprule
+\textbf{Feature} & \textbf{Script / tool} & \textbf{How it works (simple)}\\
+\midrule
+Ray tracing & \texttt{RtxToggle} & \textbf{F1} switches ray-traced lighting on and off. Needs an RTX graphics card; turn it off on weaker PCs.\\
+Weather & \texttt{RainStorm}, \texttt{LeafWind} & Rain with splashes and lightning, and blowing leaves.\\
+Water & \texttt{RainRipples}, \texttt{WaterWading} & Ripples from rain on the pond and splashes when wading in the sea.\\
+Feet on the ground & \texttt{FootIK} & Places each foot on the ground under it, so feet do not float or sink on slopes and rocks.\\
+Music & \texttt{MusicBed} & Taiko war drums in the temple, a church chant in the cathedral.\\
+3D sound & Steam Audio & Sounds come from the direction of their source, as with real ears (HRTF).\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{What Each Tool Was Used For}
+\simple{Unity is the game engine. Everything else is either a Unity add-on or free art, animation and sound from online libraries.}
+
+\begin{table}[H]
+\centering
+\caption{Tools and assets and what they were used for.}
+\small\stripes
+\begin{tabular}{@{}L{3.8cm}L{10.8cm}@{}}
+\toprule
+\textbf{Tool or asset} & \textbf{Used for}\\
+\midrule
+Unity 6 & The game engine: runs the game, physics, animation and scenes.\\
+HDRP & Film-quality graphics: realistic light, fog, god rays, sky and optional ray tracing.\\
+Input System & Reading keyboard, mouse and gamepad.\\
+C\# scripts & All game logic (67 runtime scripts).\\
+Editor tools & 96 helper scripts that build the scenes from code, record the trailer and make a Windows build.\\
+Sketchfab models & Characters: Dark Knight, Forgotten Knight, Samurai, Menpo mask, Horse.\\
+Mixamo, EEJANAI & Animations (sword swings, walking, fighting); Mixamo also used to rig the models.\\
+Vefects, Free Slash VFX, PyroParticles & Visual effects: fire, sparks and sword slashes.\\
+Environment packs & Terrain, trees, foliage and rocks for the worlds.\\
+Steam Audio & Realistic 3D sound.\\
+Edge text-to-speech & Voices of the samurai (Japanese) and the knight (English).\\
+OpenGameArt, Pixabay & Sound effects, taiko drums, shore sounds and the church chant.\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{The VR Version}
+\simple{There is a second, lighter version of the game built with URP (the \emph{MM806 Group Project}). It has the time-portal adventure with the Crusader and the wolf, and a VR mode for Meta Quest~3.}
+
+\begin{itemize}
+\item \textbf{Turning it on:} VR starts by itself when a Quest~3 is connected through Link. Without a headset, press \textbf{F8} in Play mode for a test mode (mouse = head).
+\item \textbf{\texttt{VRMode}:} puts you in first person, the sword in your right hand and the shield in your left. Real swings hit enemies; a raised shield blocks.
+\item \textbf{\texttt{VRInput}:} reads the Quest controllers and makes them vibrate on hits.
+\item \textbf{\texttt{VRHud}:} shows health on your \textbf{wrist}, menus floating in front of you, and the wolf's warnings as 3D sound.
+\item \textbf{Comfort options:} snap turning, teleporting, a vignette and a fade between eras to reduce motion sickness.
+\end{itemize}
+
+\section{Controls (HDRP Game)}
+\begin{table}[H]
+\centering
+\caption{Main controls.}
+\small\stripes
+\begin{tabular}{@{}L{4.4cm}L{5.0cm}L{5.2cm}@{}}
+\toprule
+\textbf{Action} & \textbf{Keyboard \& Mouse} & \textbf{Gamepad (DualSense)}\\
+\midrule
+Move / camera & W A S D / mouse & Left stick / right stick\\
+Light / heavy attack & Left / right mouse button & Square / Circle\\
+Block / parry & Hold F & L1\\
+Dodge / sprint & Tap / hold Shift & R1 / hold R2\\
+Lock-on & Tab or middle mouse & L1 + R1\\
+Mount horse & H & D-pad up\\
+Pray (finale) & Q & Create\\
+Pause & Esc & Options\\
+Ray tracing on/off & F1 & Hold Options\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Questions You May Be Asked}
+\begin{description}[style=nextline,itemsep=4pt]
+\item[Why are there no loading screens?] Each world change is a scene inside the game (portal, transformation, time fracture, cutscene), so the player never leaves the story.
+\item[How does the boss know when to change?] \texttt{DarkKnightAI} checks his health: 50\% starts phase two, below 40\% he enrages. \texttt{WeepingPortal} watches the same value and opens the portal at 10\%. Being knocked off the horse does not depend on health: it happens after three hits or 30 seconds of riding.
+\item[How do the knight and samurai share animations?] \texttt{CharacterForm}: the knight's skeleton always runs, and the samurai model copies its pose every frame.
+\item[Why does the game need a strong PC?] HDRP and ray tracing are designed for dedicated graphics cards. Press F1 to turn ray tracing off on weaker hardware.
+\item[Where is VR?] In the URP version (\emph{MM806 Group Project}) for Meta Quest~3; the HDRP version is played on desktop.
+\item[How were the scenes made?] Mostly by editor scripts (for example \texttt{ChurchBuilder} and \texttt{SunsetShoreBuilder}) that build each world from code, so it can be rebuilt quickly.
+\end{description}
+
+\end{document}

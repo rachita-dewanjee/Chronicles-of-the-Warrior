@@ -1,0 +1,1 @@
+﻿"The Forgotten Knight" by Igor Oskolskiy (dark_igorek) - https://sketchfab.com/3d-models/the-forgotten-knight-d14eb14d83bd4e7ba7cbe443d76a10fd - licensed under CC BY 4.0 (http://creativecommons.org/licenses/by/4.0/). Modified: roses removed, converted for Unity URP.
